@@ -6,10 +6,27 @@ import 'app_text_styles.dart';
 ThemeData themeData() {
   return ThemeData(
     // fontFamily: 'DMMono',
-    // scaffoldBackgroundColor: AppColors.backGroundColor,
-    scaffoldBackgroundColor: Colors.grey,
+    scaffoldBackgroundColor: AppColors.secondaryColor,
     colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primaryColor),
+    // appBarTheme
     appBarTheme: AppBarTheme(backgroundColor: AppColors.transparentColor),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        padding: EdgeInsets.symmetric(horizontal: 3.w),
+        minimumSize: Size.zero,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        shape: RoundedSuperellipseBorder(),
+      ),
+    ),
+    // iconButtonTheme
+    iconButtonTheme: IconButtonThemeData(
+      style: IconButton.styleFrom(
+        padding: EdgeInsets.zero,
+        highlightColor: AppColors.primaryColor.withAlpha(15),
+        minimumSize: Size(32.w, 32.h),
+      ),
+    ),
+    // elevatedButtonTheme
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 19.w),
@@ -19,6 +36,7 @@ ThemeData themeData() {
         textStyle: AppTextStyles.semiBold14,
       ),
     ),
+    // outlinedButtonTheme
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         backgroundColor: Colors.transparent,
@@ -34,16 +52,13 @@ ThemeData themeData() {
         textStyle: AppTextStyles.semiBold14,
       ),
     ),
-    iconButtonTheme: IconButtonThemeData(
-      style: IconButton.styleFrom(
-        padding: EdgeInsets.zero,
-        highlightColor: AppColors.primaryColor.withAlpha(15),
-        minimumSize: Size(32.w, 32.h),
-      ),
-    ),
+    // TEXT FIELD inputDecorationTheme
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: AppColors.textFieldBgColor,
+      hintStyle: AppTextStyles.medium14.copyWith(
+        color: AppColors.textFieldHinTextColor,
+      ),
       contentPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 15.h),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(18),

@@ -7,9 +7,16 @@ import 'package:get/get.dart';
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? titleText;
   final Widget? leading;
+  final bool isLeadingButton;
   final List<Widget>? actions;
 
-  const CustomAppBar({super.key, this.titleText, this.actions, this.leading});
+  const CustomAppBar({
+    super.key,
+    this.titleText,
+    this.actions,
+    this.leading,
+    this.isLeadingButton = true,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -20,15 +27,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         elevation: 0,
         scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
-        toolbarHeight: 32.h,
-        leading:
-            leading ??
-            IconButton(
-              onPressed: () {
-                Get.back();
-              },
-              icon: Image.asset(ImagePath.arrowBack, height: 15.h),
-            ),
+        toolbarHeight: 35.h,
+        leading: isLeadingButton
+            ? leading ??
+                  IconButton(
+                    onPressed: () {
+                      Get.back();
+                    },
+                    icon: Image.asset(ImagePath.arrowBack, height: 15.h),
+                  )
+            : null,
         title: titleText != null
             ? Container(
                 height: 26.h,

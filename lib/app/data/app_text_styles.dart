@@ -38,6 +38,14 @@ abstract class AppTextStyles {
   static TextStyle get extraBold12 => extraBold(12);
   static TextStyle get black12 => black(12);
 
+  static TextStyle get light13 => light(13);
+  static TextStyle get regular13 => regular(13);
+  static TextStyle get medium13 => medium(13);
+  static TextStyle get semiBold13 => semiBold(13);
+  static TextStyle get bold13 => bold(13);
+  static TextStyle get extraBold13 => extraBold(13);
+  static TextStyle get black13 => black(13);
+
   static TextStyle get light14 => light(14);
   static TextStyle get regular14 => regular(14);
   static TextStyle get medium14 => medium(14);

@@ -13,6 +13,8 @@ class AppColors{
   static const Color textFieldBgColor = Color(0xff18171a);
   static const Color textFieldBorderColor = Color(0xff545454);
   static const Color textFieldHinTextColor = Color(0xffB7B7B7);
+  static const Color secondaryTextColor = Color(0xff8E8E8E);
+
 
 //   utils
   static const Color transparentColor = Colors.transparent;
