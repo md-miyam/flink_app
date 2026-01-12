@@ -41,7 +41,10 @@ class LogInView extends GetView<LogInController> {
                   children: [
                     CustomTextFormField(hintText: "Enter your email"),
                     SizedBox(height: 10.h),
-                    CustomTextFormField(hintText: "Password", isObscure: true),
+                    CustomTextFormField(
+                      hintText: "Password",
+                      obscureText: true,
+                    ),
                     Padding(
                       padding: EdgeInsets.symmetric(vertical: 15.h),
                       child: CustomTextButton(

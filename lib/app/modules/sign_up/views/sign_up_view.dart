@@ -41,11 +41,14 @@ class SignUpView extends GetView<SignUpController> {
                 Column(
                   children: [
                     CustomTextFormField(hintText: "Enter your email"),
-                    SizedBox(height: 12.h),
+                    SizedBox(height: 10.h),
                     // Login button
-                    CustomElevatedButton(title: "Continue", onTap: () {
-                      Get.toNamed(Routes.VERIFY_OTP);
-                    }),
+                    CustomElevatedButton(
+                      title: "Continue",
+                      onTap: () {
+                        Get.toNamed(Routes.VERIFY_OTP);
+                      },
+                    ),
                     RegisterOptions(),
                   ],
                 ),

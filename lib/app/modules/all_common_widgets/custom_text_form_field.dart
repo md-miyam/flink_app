@@ -7,7 +7,7 @@ class CustomTextFormField extends StatelessWidget {
   const CustomTextFormField({
     super.key,
     this.hintText,
-    this.isObscure,
+    this.obscureText,
     this.controller,
     this.validator,
     this.keyboardType,
@@ -15,7 +15,7 @@ class CustomTextFormField extends StatelessWidget {
   });
 
   final String? hintText;
-  final bool? isObscure;
+  final bool? obscureText;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
   final TextInputType? keyboardType;
@@ -30,7 +30,7 @@ class CustomTextFormField extends StatelessWidget {
       cursorHeight: cursorHeight ?? 20.h,
       style: AppTextStyles.medium14,
       cursorColor: AppColors.textFieldHinTextColor,
-      obscureText: isObscure ?? false,
+      obscureText: obscureText ?? false,
       decoration: InputDecoration(hintText: hintText ?? ''),
     );
   }

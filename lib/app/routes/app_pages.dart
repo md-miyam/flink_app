@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/log_in/bindings/log_in_binding.dart';
@@ -7,6 +8,8 @@ import '../modules/personal_info/bindings/personal_info_binding.dart';
 import '../modules/personal_info/views/personal_info_view.dart';
 import '../modules/plan_pricing/bindings/plan_pricing_binding.dart';
 import '../modules/plan_pricing/views/plan_pricing_view.dart';
+import '../modules/set_password/bindings/set_password_binding.dart';
+import '../modules/set_password/views/set_password_view.dart';
 import '../modules/sign_up/bindings/sign_up_binding.dart';
 import '../modules/sign_up/views/sign_up_view.dart';
 import '../modules/user_claim_link/bindings/user_claim_link_binding.dart';
@@ -56,6 +59,11 @@ class AppPages {
       name: _Paths.USER_CLAIM_LINK,
       page: () => const UserClaimLinkView(),
       binding: UserClaimLinkBinding(),
+    ),
+    GetPage(
+      name: _Paths.SET_PASSWORD,
+      page: () => const SetPasswordView(),
+      binding: SetPasswordBinding(),
     ),
   ];
 }

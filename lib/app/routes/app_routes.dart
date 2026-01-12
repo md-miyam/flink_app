@@ -10,6 +10,7 @@ abstract class Routes {
   static const PERSONAL_INFO = _Paths.PERSONAL_INFO;
   static const PLAN_PRICING = _Paths.PLAN_PRICING;
   static const USER_CLAIM_LINK = _Paths.USER_CLAIM_LINK;
+  static const SET_PASSWORD = _Paths.SET_PASSWORD;
 }
 
 abstract class _Paths {
@@ -21,4 +22,5 @@ abstract class _Paths {
   static const PERSONAL_INFO = '/personal-info';
   static const PLAN_PRICING = '/plan-pricing';
   static const USER_CLAIM_LINK = '/user-claim-link';
+  static const SET_PASSWORD = '/set-password';
 }

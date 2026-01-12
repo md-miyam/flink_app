@@ -24,7 +24,7 @@ class AuthHeaderSection extends StatelessWidget {
           Image.asset(ImagePath.appLogo, height: 40.h),
           SizedBox(height: 18.h),
 
-          if (title != null) Text(title!, style: AppTextStyles.bold24),
+          if (title != null) Text(title!, style: AppTextStyles.bold24,textAlign: TextAlign.center,),
 
           if (subTitle != null) SizedBox(height: 4.h),
 
@@ -34,7 +34,7 @@ class AuthHeaderSection extends StatelessWidget {
               style: AppTextStyles.medium14.copyWith(
                 color: AppColors.whiteColor.withAlpha(175),
               ),
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
             ),
