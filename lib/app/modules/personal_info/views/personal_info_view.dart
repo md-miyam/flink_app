@@ -61,7 +61,10 @@ class PersonalInfoView extends GetView<PersonalInfoController> {
                         style: AppTextStyles.medium14,
                       ),
                     ),
-                    DateOfBirthField(),
+                    // Date of birth
+                    DateOfBirthField(
+
+                    ),
 
                     // button
                     Padding(
@@ -105,9 +108,9 @@ class DateOfBirthField extends StatelessWidget {
       children: [
         Flexible(flex: 4, child: CustomTextFormField(hintText: "Month")),
         SizedBox(width: 10.w),
-        Flexible(flex: 3, child: CustomTextFormField(hintText: "Day")),
+        Flexible(flex: 3, child: CustomTextFormField(hintText: "Day",keyboardType: TextInputType.number,)),
         SizedBox(width: 10.w),
-        Flexible(flex: 3, child: CustomTextFormField(hintText: "Year")),
+        Flexible(flex: 3, child: CustomTextFormField(hintText: "Year",keyboardType: TextInputType.number,)),
       ],
     );
   }

@@ -5,9 +5,7 @@ import 'app_text_styles.dart';
 
 ThemeData themeData() {
   return ThemeData(
-    // fontFamily: 'DMMono',
-    // scaffoldBackgroundColor: AppColors.secondaryColor,
-    scaffoldBackgroundColor: AppColors.secondaryTextColor,
+    scaffoldBackgroundColor: AppColors.backGroundColor,
     colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primaryColor),
     // appBarTheme
     appBarTheme: AppBarTheme(backgroundColor: AppColors.transparentColor),

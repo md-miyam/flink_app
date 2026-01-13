@@ -5,39 +5,58 @@ import '../../../data/app_colors.dart';
 import '../../../data/app_text_styles.dart';
 
 class PlanCard extends StatelessWidget {
-  const PlanCard({super.key});
+  const PlanCard({
+    super.key,
+    required this.planAmount,
+    required this.planFacility,
+    this.planCardColor,
+  });
+
+  final String planAmount;
+  final List<String> planFacility;
+  final Color? planCardColor;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       height: Get.height * .30,
       width: Get.width * .70,
-      padding: EdgeInsets.all(20.sp),
+      padding: EdgeInsets.symmetric(vertical: 35.h, horizontal: 28.w),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20.sp),
         border: Border.all(color: AppColors.whiteColor.withAlpha(50), width: 1),
         gradient: RadialGradient(
           center: Alignment(0, -1),
           radius: 1,
-          colors: [Color(0xFF412951), AppColors.backGroundColor],
+          colors: [
+            planCardColor ?? AppColors.primaryColor,
+            AppColors.backGroundColor,
+          ],
           stops: [0.0, 1.0],
           tileMode: TileMode.clamp,
         ),
       ),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Text("Tk 500", style: AppTextStyles.bold30),
-              Text("/mo", style: AppTextStyles.medium12),
-            ],
-          ),
-          SizedBox(height: 15.h),
-          _buildFacility(text: "Everything Basic Plan with"),
-          _buildFacility(text: "Custom Branding"),
-          _buildFacility(text: "Priority Campaign Access"),
-          _buildFacility(text: "Advanced Analytics"),
-        ],
+      child: SingleChildScrollView(
+        physics: NeverScrollableScrollPhysics(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            RichText(
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              text: TextSpan(
+                children: [
+                  TextSpan(text: "Tk $planAmount", style: AppTextStyles.bold30),
+                  WidgetSpan(child: SizedBox(width: 8)),
+                  TextSpan(text: "/mo", style: AppTextStyles.medium12),
+                ],
+              ),
+            ),
+            SizedBox(height: 25.h),
+            for (var facility in planFacility) _buildFacility(text: facility),
+            SizedBox(height: 20.h),
+          ],
+        ),
       ),
     );
   }

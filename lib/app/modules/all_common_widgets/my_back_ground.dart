@@ -17,7 +17,7 @@ class MyBackGround extends StatelessWidget {
           center: Alignment(0, -0.70),
           radius: 1,
           colors: [
-            Color(0xFF092217),
+            AppColors.myBackGroundPrimaryColor,
             AppColors.backGroundColor],
           stops: [0.0, 1.0],
           tileMode: TileMode.clamp,

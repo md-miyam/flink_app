@@ -3,6 +3,7 @@ import 'package:flink/app/data/image_path.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'custom_bar_box.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? titleText;
@@ -38,41 +39,15 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   )
             : null,
         title: titleText != null
-            ? Container(
-                height: 26.h,
-                decoration: BoxDecoration(
-                  color: AppColors.whiteColor.withAlpha(15),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _buildDot(),
-                    Text(
-                      titleText!,
-                      style: TextStyle(
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.whiteColor,
-                        fontFamily: "DMMono",
-                      ),
-                    ),
-                    _buildDot(),
-                  ],
-                ),
-              )
+            ? CustomBarBox(
+           barText: titleText,
+          borderRadius: 0,
+          dotMargin: 8.w,
+        )
             : null,
         centerTitle: true,
         actions: actions,
       ),
-    );
-  }
-
-  Container _buildDot() {
-    return Container(
-      height: 6.h,
-      width: 6.w,
-      margin: EdgeInsets.symmetric(horizontal: 8.w),
-      color: AppColors.primaryColor,
     );
   }
 

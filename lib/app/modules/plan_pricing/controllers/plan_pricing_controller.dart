@@ -1,23 +1,57 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class PlanPricingController extends GetxController {
-  //TODO: Implement PlanPricingController
+  // slider logic
+  RxInt sliderCurrentPage = 0.obs;
 
-  final count = 0.obs;
-  @override
-  void onInit() {
-    super.onInit();
+  void onPageChanged(int v) {
+    sliderCurrentPage.value = v;
   }
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
+  // PLAN
+  final List<Color> planCardColors = [
+    Color(0xFF00371E),
+    Color(0xFF412951),
+    Color(0xFF25264B),
+  ];
+  final List<Color> planBarBoxColors = [
+    Color(0xFF00D876),
+    Color(0xFFEB89FF),
+    Color(0xFF9CA1FF),
+  ];
 
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
+  // Plan data list
+  final plans = [
+    {
+      "name": "Basic",
+      "amount": "200",
+      "facilities": [
+        "Everything Basic Plan with",
+        "Custom Branding",
+        "Priority Campaign Access",
+        "Advanced Analytics",
+      ],
+    },
+    {
+      "name": "Pro",
+      "amount": "400",
+      "facilities": [
+        "Everything Basic Plan with",
+        "Custom Branding",
+        "Priority Campaign Access",
+        "Advanced Analytics",
+      ],
+    },
+    {
+      "name": "Elite",
+      "amount": "500",
+      "facilities": [
+        "Everything Basic Plan with",
+        "Custom Branding",
+        "Priority Campaign Access",
+        "Advanced Analytics",
+      ],
+    },
+  ];
 }
